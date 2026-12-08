@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Tử Vi — lập lá số Tử Vi Đẩu Số từ ngày sinh dương lịch. Mệnh, Thân, Cục và 12 cung theo iztro."
+    />
+    <meta name="theme-color" content="#07101c" />
+    <title>Tử Vi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./css/app.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Bỏ qua nội dung</a>
+
+    <div class="sky" aria-hidden="true">
+      <div class="sky-glow"></div>
+      <div class="stars stars-a"></div>
+      <div class="stars stars-b"></div>
+    </div>
+
+    <div class="app">
+      <header class="hero">
+        <p class="hero-kicker">Tử Vi Đẩu Số</p>
+        <h1 class="brand">Tử Vi</h1>
+        <p class="hero-lead">
+          Lập lá số từ ngày sinh — xem Mệnh, Thân, Cục và sao chính trong 12 cung.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#lap-so">Nhập ngày sinh</a>
+          <a class="btn btn-ghost" href="#la-so">Xem lá số</a>
+        </div>
+      </header>
+
+      <main id="main">
+        <section class="section form-section" id="lap-so" aria-labelledby="form-heading">
+          <h2 class="section-title" id="form-heading">Ngày sinh</h2>
+          <p class="section-lead">
+            Dương lịch, giờ theo 12 địa chi, giới tính. Lịch mặc định theo iztro (UTC+8).
+          </p>
+
+          <form class="birth-form" id="birth-form" novalidate>
+            <div class="field-row">
+              <label class="field" for="birth-date">
+                <span class="field-label">Ngày dương lịch</span>
+                <input class="field-input" id="birth-date" name="birthDate" type="date" required />
+              </label>
+
+              <label class="field" for="birth-hour">
+                <span class="field-label">Giờ sinh (địa chi)</span>
+                <select class="field-input" id="birth-hour" name="birthHour" required>
+                  <option value="0">Tý sớm (23:00–01:00)</option>
+                  <option value="1">Sửu (01:00–03:00)</option>
+                  <option value="2" selected>Dần (03:00–05:00)</option>
+                  <option value="3">Mão (05:00–07:00)</option>
+                  <option value="4">Thìn (07:00–09:00)</option>
+                  <option value="5">Tỵ (09:00–11:00)</option>
+                  <option value="6">Ngọ (11:00–13:00)</option>
+                  <option value="7">Mùi (13:00–15:00)</option>
+                  <option value="8">Thân (15:00–17:00)</option>
+                  <option value="9">Dậu (17:00–19:00)</option>
+                  <option value="10">Tuất (19:00–21:00)</option>
+                  <option value="11">Hợi (21:00–23:00)</option>
+                  <option value="12">Tý muộn (23:00–01:00, ngày sau)</option>
+                </select>
+              </label>
+            </div>
+
+            <fieldset class="gender-field">
+              <legend class="field-label">Giới tính</legend>
+              <div class="gender-options" role="radiogroup" aria-label="Giới tính">
+                <label class="gender-option">
+                  <input type="radio" name="gender" value="Nam" />
+                  <span>Nam</span>
+                </label>
+                <label class="gender-option">
+                  <input type="radio" name="gender" value="Nữ" checked />
+                  <span>Nữ</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+
+            <button class="btn btn-primary btn-wide" type="submit">Lập lá số</button>
+          </form>
+
+          <aside class="convention-note" aria-label="Lưu ý lịch">
+            <p>
+              <strong>Lưu ý:</strong> iztro dùng quy ước lịch Trung (UTC+8). Âm lịch Việt Nam
+              (GMT+7) có thể khác vài ngày — lá số có thể lệch so với lịch VN trên một số mốc.
+            </p>
+          </aside>
+        </section>
+
+        <section class="section chart-section" id="la-so" aria-labelledby="chart-heading" hidden>
+          <div class="chart-head">
+            <h2 class="section-title" id="chart-heading">Lá số</h2>
+            <p class="section-lead" id="chart-summary"></p>
+          </div>
+
+          <dl class="meta-strip" id="meta-strip"></dl>
+
+          <div class="palace-board" id="palace-board" aria-label="Đồ bàn 12 cung"></div>
+
+          <p class="engine-credit" id="engine-credit"></p>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>
+          Tính toán bằng
+          <a href="https://github.com/SylarLong/iztro" rel="noopener noreferrer" target="_blank"
+            >iztro</a
+          >
+          (MIT) · không thay lời thầy
+        </p>
+      </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/iztro@2.6.5/dist/iztro.min.js" defer></script>
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
