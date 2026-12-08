@@ -1,0 +1,715 @@
+[
+  {
+    "id": "doc-sample",
+    "note": "iztro docs sample",
+    "input": {
+      "solar": "2000-8-16",
+      "lunar": null,
+      "isLeap": false,
+      "time": 2,
+      "gender": "Nữ",
+      "fixLeap": true,
+      "language": "vi-VN"
+    },
+    "expect": {
+      "gender": "Nữ",
+      "solarDate": "2000-8-16",
+      "lunarDate": "Âm lịch ngày 17 tháng 7 năm 2000",
+      "chineseDate": "Canh Thìn - Giáp Thân - Bính Ngọ - Canh Dần",
+      "time": "Giờ dần",
+      "soul": "Phá Quân",
+      "body": "Văn Xương",
+      "fiveElementsClass": "Mộc Tam Cục",
+      "earthlyBranchOfSoulPalace": "Ngọ",
+      "earthlyBranchOfBodyPalace": "Tuất",
+      "menhName": "Mệnh",
+      "menhBranch": "Ngọ",
+      "menhMajorStars": [
+        "Tử Vi"
+      ],
+      "thanName": "Quan Lộc",
+      "thanBranch": "Tuất",
+      "laiNhanName": "Phu Thê",
+      "majorByPalace": {
+        "Tài Bạch": [
+          "Vũ Khúc",
+          "Thiên Tướng"
+        ],
+        "Tử Nữ": [
+          "Thái Dương",
+          "Thiên Lương"
+        ],
+        "Phu Thê": [
+          "Thất Sát"
+        ],
+        "Huynh Đệ": [
+          "Thiên Cơ"
+        ],
+        "Mệnh": [
+          "Tử Vi"
+        ],
+        "Phụ Mẫu": [],
+        "Phúc Đức": [
+          "Phá Quân"
+        ],
+        "Điền Trạch": [],
+        "Quan Lộc": [
+          "Liêm Trinh",
+          "Thiên Phủ"
+        ],
+        "Nô Bộc": [
+          "Thái Âm"
+        ],
+        "Thiên Di": [
+          "Tham Lang"
+        ],
+        "Tật Ách": [
+          "Thiên Đồng",
+          "Cự Môn"
+        ]
+      }
+    }
+  },
+  {
+    "id": "late-zi",
+    "note": "late 子时 (index 12)",
+    "input": {
+      "solar": "1990-5-12",
+      "lunar": null,
+      "isLeap": false,
+      "time": 12,
+      "gender": "Nam",
+      "fixLeap": true,
+      "language": "vi-VN"
+    },
+    "expect": {
+      "gender": "Nam",
+      "solarDate": "1990-5-12",
+      "lunarDate": "Âm lịch ngày 19 tháng 4 năm 1990",
+      "chineseDate": "Canh Ngọ - Tân Tỵ - Mậu Dần - Nhâm Tý",
+      "time": "Giờ tý muộn",
+      "soul": "Vũ Khúc",
+      "body": "Hỏa Tinh",
+      "fiveElementsClass": "Kim Tứ Cục",
+      "earthlyBranchOfSoulPalace": "Tỵ",
+      "earthlyBranchOfBodyPalace": "Tỵ",
+      "menhName": "Mệnh",
+      "menhBranch": "Tỵ",
+      "menhMajorStars": [
+        "Tử Vi",
+        "Thất Sát"
+      ],
+      "thanName": "Mệnh",
+      "thanBranch": "Tỵ",
+      "laiNhanName": "Huynh Đệ",
+      "majorByPalace": {
+        "Tử Nữ": [
+          "Thái Dương",
+          "Cự Môn"
+        ],
+        "Phu Thê": [
+          "Thiên Tướng"
+        ],
+        "Huynh Đệ": [
+          "Thiên Cơ",
+          "Thiên Lương"
+        ],
+        "Mệnh": [
+          "Tử Vi",
+          "Thất Sát"
+        ],
+        "Phụ Mẫu": [],
+        "Phúc Đức": [],
+        "Điền Trạch": [],
+        "Quan Lộc": [
+          "Liêm Trinh",
+          "Phá Quân"
+        ],
+        "Nô Bộc": [],
+        "Thiên Di": [
+          "Thiên Phủ"
+        ],
+        "Tật Ách": [
+          "Thiên Đồng",
+          "Thái Âm"
+        ],
+        "Tài Bạch": [
+          "Vũ Khúc",
+          "Tham Lang"
+        ]
+      }
+    }
+  },
+  {
+    "id": "early-zi",
+    "note": "early 子时 (index 0)",
+    "input": {
+      "solar": "1990-5-12",
+      "lunar": null,
+      "isLeap": false,
+      "time": 0,
+      "gender": "Nam",
+      "fixLeap": true,
+      "language": "vi-VN"
+    },
+    "expect": {
+      "gender": "Nam",
+      "solarDate": "1990-5-12",
+      "lunarDate": "Âm lịch ngày 18 tháng 4 năm 1990",
+      "chineseDate": "Canh Ngọ - Tân Tỵ - Đinh Sửu - Canh Tý",
+      "time": "Giờ tý sớm",
+      "soul": "Vũ Khúc",
+      "body": "Hỏa Tinh",
+      "fiveElementsClass": "Kim Tứ Cục",
+      "earthlyBranchOfSoulPalace": "Tỵ",
+      "earthlyBranchOfBodyPalace": "Tỵ",
+      "menhName": "Mệnh",
+      "menhBranch": "Tỵ",
+      "menhMajorStars": [
+        "Thái Dương"
+      ],
+      "thanName": "Mệnh",
+      "thanBranch": "Tỵ",
+      "laiNhanName": "Huynh Đệ",
+      "majorByPalace": {
+        "Tử Nữ": [
+          "Thất Sát"
+        ],
+        "Phu Thê": [
+          "Thiên Đồng"
+        ],
+        "Huynh Đệ": [
+          "Vũ Khúc"
+        ],
+        "Mệnh": [
+          "Thái Dương"
+        ],
+        "Phụ Mẫu": [
+          "Phá Quân"
+        ],
+        "Phúc Đức": [
+          "Thiên Cơ"
+        ],
+        "Điền Trạch": [
+          "Tử Vi",
+          "Thiên Phủ"
+        ],
+        "Quan Lộc": [
+          "Thái Âm"
+        ],
+        "Nô Bộc": [
+          "Tham Lang"
+        ],
+        "Thiên Di": [
+          "Cự Môn"
+        ],
+        "Tật Ách": [
+          "Liêm Trinh",
+          "Thiên Tướng"
+        ],
+        "Tài Bạch": [
+          "Thiên Lương"
+        ]
+      }
+    }
+  },
+  {
+    "id": "tet-2024",
+    "note": "Tết CN 2024 (10/2)",
+    "input": {
+      "solar": "2024-2-10",
+      "lunar": null,
+      "isLeap": false,
+      "time": 4,
+      "gender": "Nữ",
+      "fixLeap": true,
+      "language": "vi-VN"
+    },
+    "expect": {
+      "gender": "Nữ",
+      "solarDate": "2024-2-10",
+      "lunarDate": "Âm lịch ngày 1 tháng 1 năm 2024",
+      "chineseDate": "Giáp Thìn - Bính Dần - Giáp Thìn - Mậu Thìn",
+      "time": "Giờ thìn",
+      "soul": "Lộc Tồn",
+      "body": "Văn Xương",
+      "fiveElementsClass": "Hỏa Lục Cục",
+      "earthlyBranchOfSoulPalace": "Tuất",
+      "earthlyBranchOfBodyPalace": "Ngọ",
+      "menhName": "Mệnh",
+      "menhBranch": "Tuất",
+      "menhMajorStars": [
+        "Cự Môn"
+      ],
+      "thanName": "Tài Bạch",
+      "thanBranch": "Ngọ",
+      "laiNhanName": "Mệnh",
+      "majorByPalace": {
+        "Quan Lộc": [],
+        "Nô Bộc": [],
+        "Thiên Di": [
+          "Thiên Đồng"
+        ],
+        "Tật Ách": [
+          "Vũ Khúc",
+          "Phá Quân"
+        ],
+        "Tài Bạch": [
+          "Thái Dương"
+        ],
+        "Tử Nữ": [
+          "Thiên Phủ"
+        ],
+        "Phu Thê": [
+          "Thiên Cơ",
+          "Thái Âm"
+        ],
+        "Huynh Đệ": [
+          "Tử Vi",
+          "Tham Lang"
+        ],
+        "Mệnh": [
+          "Cự Môn"
+        ],
+        "Phụ Mẫu": [
+          "Thiên Tướng"
+        ],
+        "Phúc Đức": [
+          "Thiên Lương"
+        ],
+        "Điền Trạch": [
+          "Liêm Trinh",
+          "Thất Sát"
+        ]
+      }
+    }
+  },
+  {
+    "id": "tet-eve-2024",
+    "note": "ngày trước Tết CN 2024",
+    "input": {
+      "solar": "2024-2-9",
+      "lunar": null,
+      "isLeap": false,
+      "time": 11,
+      "gender": "Nam",
+      "fixLeap": true,
+      "language": "vi-VN"
+    },
+    "expect": {
+      "gender": "Nam",
+      "solarDate": "2024-2-9",
+      "lunarDate": "Âm lịch ngày 30 tháng 12 năm 2023",
+      "chineseDate": "Quý Mão - Ất Sửu - Quý Mão - Quý Hợi",
+      "time": "Giờ hợi",
+      "soul": "Lộc Tồn",
+      "body": "Thiên Đồng",
+      "fiveElementsClass": "Thủy Nhị Cục",
+      "earthlyBranchOfSoulPalace": "Dần",
+      "earthlyBranchOfBodyPalace": "Tý",
+      "menhName": "Mệnh",
+      "menhBranch": "Dần",
+      "menhMajorStars": [
+        "Tham Lang"
+      ],
+      "thanName": "Phu Thê",
+      "thanBranch": "Tý",
+      "laiNhanName": "Tử Nữ",
+      "majorByPalace": {
+        "Mệnh": [
+          "Tham Lang"
+        ],
+        "Phụ Mẫu": [
+          "Thiên Cơ",
+          "Cự Môn"
+        ],
+        "Phúc Đức": [
+          "Tử Vi",
+          "Thiên Tướng"
+        ],
+        "Điền Trạch": [
+          "Thiên Lương"
+        ],
+        "Quan Lộc": [
+          "Thất Sát"
+        ],
+        "Nô Bộc": [],
+        "Thiên Di": [
+          "Liêm Trinh"
+        ],
+        "Tật Ách": [],
+        "Tài Bạch": [
+          "Phá Quân"
+        ],
+        "Tử Nữ": [
+          "Thiên Đồng"
+        ],
+        "Phu Thê": [
+          "Vũ Khúc",
+          "Thiên Phủ"
+        ],
+        "Huynh Đệ": [
+          "Thái Dương",
+          "Thái Âm"
+        ]
+      }
+    }
+  },
+  {
+    "id": "tet-2025",
+    "note": "Tết CN 2025",
+    "input": {
+      "solar": "2025-1-29",
+      "lunar": null,
+      "isLeap": false,
+      "time": 1,
+      "gender": "Nữ",
+      "fixLeap": true,
+      "language": "vi-VN"
+    },
+    "expect": {
+      "gender": "Nữ",
+      "solarDate": "2025-1-29",
+      "lunarDate": "Âm lịch ngày 1 tháng 1 năm 2025",
+      "chineseDate": "Ất Tỵ - Mậu Dần - Mậu Tuất - Quý Sửu",
+      "time": "Giờ sửu",
+      "soul": "Cự Môn",
+      "body": "Thiên Cơ",
+      "fiveElementsClass": "Hỏa Lục Cục",
+      "earthlyBranchOfSoulPalace": "Sửu",
+      "earthlyBranchOfBodyPalace": "Mão",
+      "menhName": "Mệnh",
+      "menhBranch": "Sửu",
+      "menhMajorStars": [
+        "Liêm Trinh",
+        "Thất Sát"
+      ],
+      "thanName": "Phúc Đức",
+      "thanBranch": "Mão",
+      "laiNhanName": "Tài Bạch",
+      "majorByPalace": {
+        "Phụ Mẫu": [],
+        "Phúc Đức": [],
+        "Điền Trạch": [
+          "Thiên Đồng"
+        ],
+        "Quan Lộc": [
+          "Vũ Khúc",
+          "Phá Quân"
+        ],
+        "Nô Bộc": [
+          "Thái Dương"
+        ],
+        "Thiên Di": [
+          "Thiên Phủ"
+        ],
+        "Tật Ách": [
+          "Thiên Cơ",
+          "Thái Âm"
+        ],
+        "Tài Bạch": [
+          "Tử Vi",
+          "Tham Lang"
+        ],
+        "Tử Nữ": [
+          "Cự Môn"
+        ],
+        "Phu Thê": [
+          "Thiên Tướng"
+        ],
+        "Huynh Đệ": [
+          "Thiên Lương"
+        ],
+        "Mệnh": [
+          "Liêm Trinh",
+          "Thất Sát"
+        ]
+      }
+    }
+  },
+  {
+    "id": "leap-lunar",
+    "note": "tháng nhuận 2/2023 âm (iztro)",
+    "input": {
+      "solar": null,
+      "lunar": "2023-2-15",
+      "isLeap": true,
+      "time": 5,
+      "gender": "Nữ",
+      "fixLeap": true,
+      "language": "vi-VN"
+    },
+    "expect": {
+      "gender": "Nữ",
+      "solarDate": "2023-4-5",
+      "lunarDate": "Âm lịch ngày 15 tháng nhuận 2 năm 2023",
+      "chineseDate": "Quý Mão - Ất Mão - Quý Tỵ - Đinh Tỵ",
+      "time": "Giờ tỵ",
+      "soul": "Lộc Tồn",
+      "body": "Thiên Đồng",
+      "fiveElementsClass": "Thủy Nhị Cục",
+      "earthlyBranchOfSoulPalace": "Tuất",
+      "earthlyBranchOfBodyPalace": "Thân",
+      "menhName": "Mệnh",
+      "menhBranch": "Tuất",
+      "menhMajorStars": [
+        "Tham Lang"
+      ],
+      "thanName": "Phu Thê",
+      "thanBranch": "Thân",
+      "laiNhanName": "Phụ Mẫu",
+      "majorByPalace": {
+        "Quan Lộc": [
+          "Thất Sát"
+        ],
+        "Nô Bộc": [
+          "Thiên Đồng"
+        ],
+        "Thiên Di": [
+          "Vũ Khúc"
+        ],
+        "Tật Ách": [
+          "Thái Dương"
+        ],
+        "Tài Bạch": [
+          "Phá Quân"
+        ],
+        "Tử Nữ": [
+          "Thiên Cơ"
+        ],
+        "Phu Thê": [
+          "Tử Vi",
+          "Thiên Phủ"
+        ],
+        "Huynh Đệ": [
+          "Thái Âm"
+        ],
+        "Mệnh": [
+          "Tham Lang"
+        ],
+        "Phụ Mẫu": [
+          "Cự Môn"
+        ],
+        "Phúc Đức": [
+          "Liêm Trinh",
+          "Thiên Tướng"
+        ],
+        "Điền Trạch": [
+          "Thiên Lương"
+        ]
+      }
+    }
+  },
+  {
+    "id": "around-leap-solar",
+    "note": "dương lịch gần tháng nhuận 2023",
+    "input": {
+      "solar": "2023-4-20",
+      "lunar": null,
+      "isLeap": false,
+      "time": 3,
+      "gender": "Nam",
+      "fixLeap": true,
+      "language": "vi-VN"
+    },
+    "expect": {
+      "gender": "Nam",
+      "solarDate": "2023-4-20",
+      "lunarDate": "Âm lịch ngày 1 tháng 3 năm 2023",
+      "chineseDate": "Quý Mão - Bính Thìn - Mậu Thân - Ất Mão",
+      "time": "Giờ mão",
+      "soul": "Cự Môn",
+      "body": "Thiên Đồng",
+      "fiveElementsClass": "Kim Tứ Cục",
+      "earthlyBranchOfSoulPalace": "Sửu",
+      "earthlyBranchOfBodyPalace": "Mùi",
+      "menhName": "Mệnh",
+      "menhBranch": "Sửu",
+      "menhMajorStars": [],
+      "thanName": "Thiên Di",
+      "thanBranch": "Mùi",
+      "laiNhanName": "Phu Thê",
+      "majorByPalace": {
+        "Phụ Mẫu": [],
+        "Phúc Đức": [
+          "Liêm Trinh",
+          "Phá Quân"
+        ],
+        "Điền Trạch": [],
+        "Quan Lộc": [
+          "Thiên Phủ"
+        ],
+        "Nô Bộc": [
+          "Thiên Đồng",
+          "Thái Âm"
+        ],
+        "Thiên Di": [
+          "Vũ Khúc",
+          "Tham Lang"
+        ],
+        "Tật Ách": [
+          "Thái Dương",
+          "Cự Môn"
+        ],
+        "Tài Bạch": [
+          "Thiên Tướng"
+        ],
+        "Tử Nữ": [
+          "Thiên Cơ",
+          "Thiên Lương"
+        ],
+        "Phu Thê": [
+          "Tử Vi",
+          "Thất Sát"
+        ],
+        "Huynh Đệ": [],
+        "Mệnh": []
+      }
+    }
+  },
+  {
+    "id": "ngo-hour",
+    "note": "giờ Ngọ",
+    "input": {
+      "solar": "1985-11-3",
+      "lunar": null,
+      "isLeap": false,
+      "time": 6,
+      "gender": "Nam",
+      "fixLeap": true,
+      "language": "vi-VN"
+    },
+    "expect": {
+      "gender": "Nam",
+      "solarDate": "1985-11-3",
+      "lunarDate": "Âm lịch ngày 21 tháng 9 năm 1985",
+      "chineseDate": "Ất Sửu - Bính Tuất - Bính Ngọ - Giáp Ngọ",
+      "time": "Giờ ngọ",
+      "soul": "Liêm Trinh",
+      "body": "Thiên Tướng",
+      "fiveElementsClass": "Kim Tứ Cục",
+      "earthlyBranchOfSoulPalace": "Thìn",
+      "earthlyBranchOfBodyPalace": "Thìn",
+      "menhName": "Mệnh",
+      "menhBranch": "Thìn",
+      "menhMajorStars": [
+        "Tử Vi",
+        "Thiên Tướng"
+      ],
+      "thanName": "Mệnh",
+      "thanBranch": "Thìn",
+      "laiNhanName": "Nô Bộc",
+      "majorByPalace": {
+        "Phu Thê": [
+          "Tham Lang"
+        ],
+        "Huynh Đệ": [
+          "Thiên Cơ",
+          "Cự Môn"
+        ],
+        "Mệnh": [
+          "Tử Vi",
+          "Thiên Tướng"
+        ],
+        "Phụ Mẫu": [
+          "Thiên Lương"
+        ],
+        "Phúc Đức": [
+          "Thất Sát"
+        ],
+        "Điền Trạch": [],
+        "Quan Lộc": [
+          "Liêm Trinh"
+        ],
+        "Nô Bộc": [],
+        "Thiên Di": [
+          "Phá Quân"
+        ],
+        "Tật Ách": [
+          "Thiên Đồng"
+        ],
+        "Tài Bạch": [
+          "Vũ Khúc",
+          "Thiên Phủ"
+        ],
+        "Tử Nữ": [
+          "Thái Dương",
+          "Thái Âm"
+        ]
+      }
+    }
+  },
+  {
+    "id": "winter-tuat",
+    "note": "giờ Tuất mùa đông",
+    "input": {
+      "solar": "1975-12-25",
+      "lunar": null,
+      "isLeap": false,
+      "time": 9,
+      "gender": "Nữ",
+      "fixLeap": true,
+      "language": "vi-VN"
+    },
+    "expect": {
+      "gender": "Nữ",
+      "solarDate": "1975-12-25",
+      "lunarDate": "Âm lịch ngày 23 tháng 11 năm 1975",
+      "chineseDate": "Ất Mão - Mậu Tý - Ất Tỵ - Ất Dậu",
+      "time": "Giờ dậu",
+      "soul": "Văn Khúc",
+      "body": "Thiên Đồng",
+      "fiveElementsClass": "Thổ Ngũ Cục",
+      "earthlyBranchOfSoulPalace": "Mão",
+      "earthlyBranchOfBodyPalace": "Dậu",
+      "menhName": "Mệnh",
+      "menhBranch": "Mão",
+      "menhMajorStars": [
+        "Thiên Đồng"
+      ],
+      "thanName": "Thiên Di",
+      "thanBranch": "Dậu",
+      "laiNhanName": "Thiên Di",
+      "majorByPalace": {
+        "Huynh Đệ": [
+          "Thất Sát"
+        ],
+        "Mệnh": [
+          "Thiên Đồng"
+        ],
+        "Phụ Mẫu": [
+          "Vũ Khúc"
+        ],
+        "Phúc Đức": [
+          "Thái Dương"
+        ],
+        "Điền Trạch": [
+          "Phá Quân"
+        ],
+        "Quan Lộc": [
+          "Thiên Cơ"
+        ],
+        "Nô Bộc": [
+          "Tử Vi",
+          "Thiên Phủ"
+        ],
+        "Thiên Di": [
+          "Thái Âm"
+        ],
+        "Tật Ách": [
+          "Tham Lang"
+        ],
+        "Tài Bạch": [
+          "Cự Môn"
+        ],
+        "Tử Nữ": [
+          "Liêm Trinh",
+          "Thiên Tướng"
+        ],
+        "Phu Thê": [
+          "Thiên Lương"
+        ]
+      }
+    }
+  }
+]

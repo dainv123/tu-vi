@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Tử Vi">
+  <rect width="64" height="64" rx="14" fill="#0c1829"/>
+  <circle cx="32" cy="30" r="10" fill="none" stroke="#d6b56a" stroke-width="2.5"/>
+  <circle cx="32" cy="30" r="3" fill="#f0d9a0"/>
+  <path d="M32 8v8M32 44v8M10 30h8M46 30h8M15 13l6 6M43 41l6 6M49 13l-6 6M15 47l6-6" stroke="#d6b56a" stroke-width="2" stroke-linecap="round"/>
+</svg>

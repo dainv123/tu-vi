@@ -1,0 +1,13 @@
+**/node_modules
+**/.DS_Store
+**/.git
+**/.wrangler
+docs
+scripts
+tests
+*.md
+package.json
+package-lock.json
+wrangler.toml
+.assetsignore
+.gitignore

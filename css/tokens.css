@@ -1,0 +1,121 @@
+/*
+ * Design tokens — Tử Vi
+ * Sources referenced:
+ *   - elayadesign/landing-page-design (B1 type, B2 spacing, B3 radii, B7 motion)
+ *   - ibelick/baseline-ui (compositor motion, prefers-reduced-motion, tabular-nums)
+ *   - User frontend rules (brand-first, atmospheric surface, expressive type)
+ *
+ * Visual direction: moonlit indigo dusk + champagne gold (celestial, not purple/teal clone).
+ */
+
+:root {
+  /* -------------------------------------------------------------------------
+   * COLOR
+   * ------------------------------------------------------------------------- */
+  --color-ink-0: #07101c;
+  --color-ink-1: #0c1829;
+  --color-ink-2: #132338;
+  --color-ink-3: #1b314a;
+  --color-ink-4: #27405c;
+  --color-line: rgba(236, 228, 210, 0.12);
+  --color-line-strong: rgba(236, 228, 210, 0.22);
+  --color-text: #f3eee3;
+  --color-text-muted: #b7b0a0;
+  --color-text-faint: #7f7a6e;
+  --color-accent: #d6b56a;
+  --color-accent-2: #f0d9a0;
+  --color-accent-deep: #a8843a;
+  --color-menh: #f0d9a0;
+  --color-than: #8ec8c2;
+  --color-danger-soft: #e07a6a;
+  --color-surface-glass: rgba(12, 24, 41, 0.72);
+  --color-surface-panel: rgba(19, 35, 56, 0.9);
+  --gradient-brand: linear-gradient(110deg, #f3eee3 8%, #f0d9a0 42%, #d6b56a 78%);
+  --gradient-sky: radial-gradient(120% 80% at 50% -10%, #2a4566 0%, #0c1829 42%, #07101c 78%);
+  --gradient-glow: radial-gradient(circle at 70% 20%, rgba(214, 181, 106, 0.18), transparent 42%);
+
+  /* -------------------------------------------------------------------------
+   * TYPOGRAPHY — Fraunces (brand) + Be Vietnam Pro (UI, VN glyphs)
+   * ------------------------------------------------------------------------- */
+  --font-display: "Fraunces", "Times New Roman", serif;
+  --font-sans: "Be Vietnam Pro", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", ui-monospace, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+  --text-6xl: 3.75rem;
+
+  --leading-xs: 1rem;
+  --leading-sm: 1.25rem;
+  --leading-base: 1.5rem;
+  --leading-lg: 1.75rem;
+  --leading-xl: 1.75rem;
+  --leading-2xl: 2rem;
+  --leading-3xl: 2.25rem;
+  --leading-4xl: 2.5rem;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* -------------------------------------------------------------------------
+   * SPACING — landing-page-design B2
+   * ------------------------------------------------------------------------- */
+  --space-0: 0;
+  --space-25: 0.125rem;
+  --space-50: 0.25rem;
+  --space-75: 0.5rem;
+  --space-100: 0.75rem;
+  --space-200: 1rem;
+  --space-300: 1.5rem;
+  --space-400: 2rem;
+  --space-500: 2.5rem;
+  --space-600: 3rem;
+  --space-700: 4rem;
+  --space-800: 5rem;
+
+  /* -------------------------------------------------------------------------
+   * RADIUS — landing-page-design B3
+   * ------------------------------------------------------------------------- */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-pill: 999px;
+
+  /* -------------------------------------------------------------------------
+   * MOTION — transform/opacity only
+   * ------------------------------------------------------------------------- */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 200ms;
+  --duration-mid: 300ms;
+  --duration-layout: 500ms;
+  --duration-reveal: 700ms;
+
+  --z-base: 0;
+  --z-raised: 10;
+  --z-nav: 20;
+  --z-sheet: 30;
+  --z-overlay: 40;
+
+  --shell-max: 1080px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 1ms;
+    --duration-mid: 1ms;
+    --duration-layout: 1ms;
+    --duration-reveal: 1ms;
+  }
+}
