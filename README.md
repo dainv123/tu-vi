@@ -2,13 +2,14 @@
 
 Static Vietnamese **Tử Vi Đẩu Số** (Zi Wei Dou Shu) chart app for **Cloudflare** (no backend).
 
-Birth form → 12-cung chart with main stars, Mệnh / Thân / Cục. Engine: [`iztro`](https://github.com/SylarLong/iztro) **v2.6.5** (pinned).
+Birth form → 12-cung chart with chính / phụ / tạp tinh, tứ hóa, Mệnh / Thân / Cục, đại hạn · lưu niên, tam phương tứ chính. Engine: [`iztro`](https://github.com/SylarLong/iztro) **v2.6.5** (pinned).
 
 ## Stack
 
-- Plain HTML / CSS / ESM JavaScript
+- Plain HTML / CSS / ESM JavaScript (`js/app.js`, `js/chart/*`, `js/url-state.js`)
 - `iztro@2.6.5` via jsDelivr UMD in the browser; same pin in `package.json` for smoke tests
 - Vietnamese UI (`vi-VN` locale from iztro)
+- Shareable URL: `?date=&timeIndex=&gender=&fixLeap=`
 
 ## Local preview
 
@@ -19,7 +20,7 @@ npm run preview
 ```
 
 ```bash
-npm run smoke   # 10 golden charts vs pinned iztro
+npm run smoke   # golden charts vs pinned iztro (includes 1997-07-20 nữ Tỵ)
 ```
 
 ## Cloudflare

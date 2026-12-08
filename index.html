@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta
       name="description"
-      content="Tử Vi — lập lá số Tử Vi Đẩu Số từ ngày sinh dương lịch. Mệnh, Thân, Cục và 12 cung theo iztro."
+      content="Tử Vi — lập lá số Tử Vi Đẩu Số từ ngày sinh dương lịch. Mệnh, Thân, Cục, chính/phụ/tạp tinh, tứ hóa và vận hạn theo iztro."
     />
     <meta name="theme-color" content="#07101c" />
     <title>Tử Vi</title>
@@ -32,7 +32,8 @@
         <p class="hero-kicker">Tử Vi Đẩu Số</p>
         <h1 class="brand">Tử Vi</h1>
         <p class="hero-lead">
-          Lập lá số từ ngày sinh — xem Mệnh, Thân, Cục và sao chính trong 12 cung.
+          Lập lá số từ ngày sinh — Mệnh, Thân, Cục, chính · phụ · tạp tinh, tứ hóa và vận hạn trên
+          đồ bàn 12 cung.
         </p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#lap-so">Nhập ngày sinh</a>
@@ -44,7 +45,7 @@
         <section class="section form-section" id="lap-so" aria-labelledby="form-heading">
           <h2 class="section-title" id="form-heading">Ngày sinh</h2>
           <p class="section-lead">
-            Dương lịch, giờ theo 12 địa chi, giới tính. Lịch mặc định theo iztro (UTC+8).
+            Dương lịch, giờ theo 12 địa chi, giới tính. Có thể chia sẻ URL sau khi lập lá số.
           </p>
 
           <form class="birth-form" id="birth-form" novalidate>
@@ -88,6 +89,14 @@
               </div>
             </fieldset>
 
+            <label class="check-option check-option-block" for="fix-leap">
+              <input type="checkbox" id="fix-leap" name="fixLeap" checked />
+              <span>
+                Chia tháng nhuận thành hai nửa (<code>fixLeap</code>) — khuyến nghị bật, khớp iztro
+                mặc định.
+              </span>
+            </label>
+
             <p class="form-error" id="form-error" role="alert" hidden></p>
 
             <button class="btn btn-primary btn-wide" type="submit">Lập lá số</button>
@@ -109,7 +118,21 @@
 
           <dl class="meta-strip" id="meta-strip"></dl>
 
-          <div class="palace-board" id="palace-board" aria-label="Đồ bàn 12 cung"></div>
+          <div class="share-row" aria-label="URL chia sẻ">
+            <span class="field-label">Chia sẻ</span>
+            <a class="share-url" id="share-url" href="#"></a>
+            <button class="btn btn-chip" type="button" id="copy-share">Chép URL</button>
+          </div>
+
+          <div class="horoscope-bar" id="horoscope-bar" hidden></div>
+
+          <div class="board-shell">
+            <div class="palace-board" id="palace-board" aria-label="Đồ bàn 12 cung"></div>
+          </div>
+
+          <div class="flight-panel" id="flight-panel" hidden></div>
+
+          <aside class="palace-drawer" id="palace-drawer" hidden aria-live="polite"></aside>
 
           <p class="engine-credit" id="engine-credit"></p>
         </section>

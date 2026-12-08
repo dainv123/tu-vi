@@ -2,25 +2,28 @@
  * Tử Vi — static chart UI over iztro (pinned 2.6.5 via CDN UMD).
  */
 
+import { readUrlState, writeUrlState, toHtmlDate, toIztroDate } from "./url-state.js";
+import { renderBoard, renderMeta } from "./chart/board.js";
+import {
+  todayHtmlDate,
+  toIztroDateFromHtml,
+  renderHoroscopeBar,
+  buildHoroscopeBadges,
+  displayNamesForScope,
+  chartWithHoroscopeStars,
+} from "./chart/horoscope.js";
+import {
+  getSurroundedNames,
+  applyTamPhuongHighlight,
+  getFlightsFromPalace,
+  applyFlyHighlights,
+  clearFlyHighlights,
+  renderFlightPanel,
+  renderPalaceDrawer,
+  hidePalaceDrawer,
+} from "./chart/flying.js";
+
 const IZTRO_VERSION = "2.6.5";
-
-/** Classic 4×4 board slots by earthly branch (S to E-ish web layout). */
-const BRANCH_SLOT = {
-  Tỵ: 0,
-  Ngọ: 1,
-  Mùi: 2,
-  Thân: 3,
-  Thìn: 4,
-  Dậu: 7,
-  Mão: 8,
-  Tuất: 11,
-  Dần: 12,
-  Sửu: 13,
-  Tý: 14,
-  Hợi: 15,
-};
-
-const CENTER_SLOTS = new Set([5, 6, 9, 10]);
 
 const form = document.getElementById("birth-form");
 const formError = document.getElementById("form-error");
@@ -30,6 +33,15 @@ const metaStrip = document.getElementById("meta-strip");
 const palaceBoard = document.getElementById("palace-board");
 const engineCredit = document.getElementById("engine-credit");
 const birthDateInput = document.getElementById("birth-date");
+const birthHourInput = document.getElementById("birth-hour");
+const fixLeapInput = document.getElementById("fix-leap");
+const horoscopeBar = document.getElementById("horoscope-bar");
+const flightPanel = document.getElementById("flight-panel");
+const palaceDrawer = document.getElementById("palace-drawer");
+const shareUrlEl = document.getElementById("share-url");
+
+/** @type {{ astrolabe: object, chart: object, readingDate: string, rearrange: boolean, focusName: string|null, flyIndex: number|null } | null} */
+let session = null;
 
 function waitForIztro(timeoutMs = 8000) {
   if (globalThis.iztro?.astro) return Promise.resolve(globalThis.iztro);
@@ -50,182 +62,173 @@ function waitForIztro(timeoutMs = 8000) {
   });
 }
 
-function formatSolarInput(value) {
-  // HTML date is YYYY-MM-DD; iztro accepts YYYY-M-D.
-  const [y, m, d] = value.split("-").map(Number);
-  if (!y || !m || !d) return null;
-  return `${y}-${m}-${d}`;
-}
-
-function setDefaultDate() {
-  if (birthDateInput.value) return;
-  const now = new Date();
-  const y = now.getFullYear();
-  const m = String(now.getMonth() + 1).padStart(2, "0");
-  const d = String(now.getDate()).padStart(2, "0");
-  birthDateInput.value = `${y}-${m}-${d}`;
-}
-
 function showError(message) {
   formError.hidden = !message;
   formError.textContent = message || "";
 }
 
-function metaItem(label, value) {
-  const wrap = document.createElement("div");
-  wrap.className = "meta-item";
-  const dt = document.createElement("dt");
-  dt.textContent = label;
-  const dd = document.createElement("dd");
-  dd.textContent = value;
-  wrap.append(dt, dd);
-  return wrap;
+function setDefaultDate() {
+  if (birthDateInput.value) return;
+  birthDateInput.value = todayHtmlDate();
 }
 
-function renderMeta(chart) {
-  metaStrip.replaceChildren(
-    metaItem("Mệnh chủ", chart.soul),
-    metaItem("Thân chủ", chart.body),
-    metaItem("Cục", chart.fiveElementsClass),
-    metaItem("Giờ", `${chart.time} (${chart.timeRange})`),
-    metaItem("Can Chi", chart.chineseDate),
-    metaItem("Âm lịch (iztro)", chart.lunarDate),
-    metaItem("Chi Mệnh", chart.earthlyBranchOfSoulPalace),
-    metaItem("Chi Thân", chart.earthlyBranchOfBodyPalace)
-  );
+function genderFromForm() {
+  const checked = form.querySelector('input[name="gender"]:checked');
+  return checked ? checked.value : "";
 }
 
-function renderPalaceCell(palace, delayIndex, slot) {
-  const cell = document.createElement("article");
-  cell.className = `palace slot-${slot}`;
-  if (palace.name === "Mệnh") cell.classList.add("is-menh");
-  if (palace.isBodyPalace) cell.classList.add("is-than");
-  cell.style.animationDelay = `${80 + delayIndex * 40}ms`;
+function readFormState() {
+  return {
+    date: birthDateInput.value,
+    timeIndex: Number(birthHourInput.value),
+    gender: genderFromForm(),
+    fixLeap: Boolean(fixLeapInput?.checked),
+  };
+}
 
-  const name = document.createElement("h3");
-  name.className = "palace-name";
-  name.textContent = palace.name;
-
-  const branch = document.createElement("p");
-  branch.className = "palace-branch";
-  branch.textContent = `${palace.heavenlyStem} ${palace.earthlyBranch}`;
-
-  const flags = document.createElement("div");
-  flags.className = "palace-flags";
-  if (palace.name === "Mệnh") {
-    const f = document.createElement("span");
-    f.className = "flag";
-    f.textContent = "Mệnh";
-    flags.append(f);
+function applyFormState(state) {
+  if (state.date) birthDateInput.value = toHtmlDate(state.date) || state.date;
+  if (state.timeIndex !== null && state.timeIndex !== undefined) {
+    birthHourInput.value = String(state.timeIndex);
   }
-  if (palace.isBodyPalace) {
-    const f = document.createElement("span");
-    f.className = "flag flag-than";
-    f.textContent = "Thân";
-    flags.append(f);
+  if (state.gender) {
+    const radio = form.querySelector(`input[name="gender"][value="${state.gender}"]`);
+    if (radio) radio.checked = true;
   }
-  if (palace.isOriginalPalace) {
-    const f = document.createElement("span");
-    f.className = "flag";
-    f.textContent = "Lai nhân";
-    flags.append(f);
+  if (fixLeapInput && state.fixLeap !== null && state.fixLeap !== undefined) {
+    fixLeapInput.checked = Boolean(state.fixLeap);
+  }
+}
+
+function updateShareUrl(state) {
+  if (!shareUrlEl) return;
+  const url = new URL(window.location.href);
+  url.search = "";
+  url.searchParams.set("date", state.date);
+  url.searchParams.set("timeIndex", String(state.timeIndex));
+  url.searchParams.set("gender", state.gender);
+  url.searchParams.set("fixLeap", state.fixLeap ? "1" : "0");
+  shareUrlEl.textContent = url.toString();
+  shareUrlEl.href = url.toString();
+}
+
+async function buildAstrolabe(solarDate, timeIndex, gender, fixLeap) {
+  const iztro = await waitForIztro();
+  return iztro.astro.bySolar(solarDate, timeIndex, gender, fixLeap, "vi-VN");
+}
+
+function computeHoroscope(astrolabe, readingHtmlDate) {
+  const iztroDate = toIztroDateFromHtml(readingHtmlDate);
+  if (!iztroDate) return null;
+  const h = astrolabe.horoscope(iztroDate);
+  return typeof h.toJSON === "function" ? h.toJSON() : h;
+}
+
+function refreshBoard() {
+  if (!session) return;
+
+  const horoscope = computeHoroscope(session.astrolabe, session.readingDate);
+  let viewChart = chartWithHoroscopeStars(session.chart, horoscope);
+
+  const badgesByIndex = buildHoroscopeBadges(horoscope);
+  const displayNames = session.rearrange
+    ? displayNamesForScope(horoscope, "yearly")
+    : null;
+
+  renderBoard(palaceBoard, viewChart, {
+    rearrange: session.rearrange,
+    horoscope,
+    displayNames,
+    badgesByIndex,
+  });
+
+  if (session.focusName) {
+    const surrounded = getSurroundedNames(session.astrolabe, session.focusName);
+    applyTamPhuongHighlight(palaceBoard, surrounded);
   }
 
-  const stars = document.createElement("ul");
-  stars.className = "palace-stars";
-  const majors = palace.majorStars || [];
-  if (majors.length === 0) {
-    const empty = document.createElement("li");
-    empty.textContent = "—";
-    empty.style.color = "var(--color-text-faint)";
-    stars.append(empty);
+  if (session.flyIndex != null) {
+    const flightInfo = getFlightsFromPalace(session.astrolabe, session.flyIndex);
+    applyFlyHighlights(palaceBoard, flightInfo);
+    renderFlightPanel(flightPanel, flightInfo);
   } else {
-    for (const star of majors) {
-      const li = document.createElement("li");
-      li.append(document.createTextNode(star.name));
-      if (star.brightness) {
-        const b = document.createElement("span");
-        b.className = "brightness";
-        b.textContent = star.brightness;
-        li.append(b);
-      }
-      stars.append(li);
-    }
+    clearFlyHighlights(palaceBoard);
+    renderFlightPanel(flightPanel, null);
   }
 
-  cell.append(name, branch, flags, stars);
-  return cell;
+  renderHoroscopeBar(horoscopeBar, {
+    readingDate: session.readingDate,
+    rearrange: session.rearrange,
+    onChange: ({ readingDate, rearrange }) => {
+      session.readingDate = readingDate;
+      session.rearrange = rearrange;
+      refreshBoard();
+    },
+  });
 }
 
-function renderCenter(chart) {
-  const center = document.createElement("div");
-  center.className = "palace-center";
-  center.style.animationDelay = "120ms";
+function openDrawerForPalace(palaceIndex) {
+  if (!session) return;
+  const palace = session.chart.palaces[palaceIndex];
+  if (!palace) return;
 
-  const title = document.createElement("h3");
-  title.textContent = "Tử Vi";
+  session.focusName = palace.name;
+  const surrounded = getSurroundedNames(session.astrolabe, palace.name);
+  applyTamPhuongHighlight(palaceBoard, surrounded);
 
-  const line1 = document.createElement("p");
-  line1.textContent = `${chart.gender} · ${chart.solarDate}`;
+  const horoscope = computeHoroscope(session.astrolabe, session.readingDate);
+  const displayNames = session.rearrange
+    ? displayNamesForScope(horoscope, "yearly")
+    : null;
 
-  const line2 = document.createElement("p");
-  line2.textContent = `${chart.fiveElementsClass} · Mệnh ${chart.earthlyBranchOfSoulPalace}`;
-
-  const line3 = document.createElement("p");
-  line3.textContent = `Thân ${chart.earthlyBranchOfBodyPalace} · ${chart.zodiac}`;
-
-  center.append(title, line1, line2, line3);
-  return center;
+  renderPalaceDrawer(palaceDrawer, palace, {
+    displayName: displayNames?.[palace.index] || palace.name,
+    surrounded,
+    flightInfo:
+      session.flyIndex === palaceIndex
+        ? getFlightsFromPalace(session.astrolabe, palaceIndex)
+        : null,
+  });
 }
 
-function renderBoard(chart) {
-  const byBranch = new Map(chart.palaces.map((p) => [p.earthlyBranch, p]));
-  palaceBoard.replaceChildren();
-  palaceBoard.append(renderCenter(chart));
+function renderChartSession(astrolabe, formState) {
+  const chart = typeof astrolabe.toJSON === "function" ? astrolabe.toJSON() : astrolabe;
 
-  let delay = 0;
-  for (const [branch, slot] of Object.entries(BRANCH_SLOT)) {
-    if (CENTER_SLOTS.has(slot)) continue;
-    const palace = byBranch.get(branch);
-    if (!palace) continue;
-    palaceBoard.append(renderPalaceCell(palace, delay, slot));
-    delay += 1;
-  }
-}
+  session = {
+    astrolabe,
+    chart,
+    readingDate: todayHtmlDate(),
+    rearrange: false,
+    focusName: "Mệnh",
+    flyIndex: null,
+  };
 
-function renderChart(chart) {
   chartSection.hidden = false;
   chartSummary.textContent = `${chart.gender} · dương ${chart.solarDate} · ${chart.lunarDate}`;
-  renderMeta(chart);
-  renderBoard(chart);
+  renderMeta(metaStrip, chart);
   engineCredit.textContent = `Theo iztro v${IZTRO_VERSION} · ${chart.copyright || "MIT"}`;
+  updateShareUrl(formState);
+  refreshBoard();
+
+  // Default focus Mệnh so tam phương is visible immediately.
+  openDrawerForPalace(chart.palaces.find((p) => p.name === "Mệnh")?.index ?? 0);
   chartSection.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-async function buildChart(solarDate, timeIndex, gender) {
-  const iztro = await waitForIztro();
-  const astrolabe = iztro.astro.bySolar(solarDate, timeIndex, gender, true, "vi-VN");
-  return typeof astrolabe.toJSON === "function" ? astrolabe.toJSON() : astrolabe;
-}
-
-form.addEventListener("submit", async (event) => {
-  event.preventDefault();
+async function runChartFromForm({ scroll = true } = {}) {
   showError("");
-
-  const data = new FormData(form);
-  const solarDate = formatSolarInput(String(data.get("birthDate") || ""));
-  const timeIndex = Number(data.get("birthHour"));
-  const gender = String(data.get("gender") || "");
+  const state = readFormState();
+  const solarDate = toIztroDate(state.date);
 
   if (!solarDate) {
     showError("Chọn ngày sinh dương lịch.");
     return;
   }
-  if (!Number.isInteger(timeIndex) || timeIndex < 0 || timeIndex > 12) {
+  if (!Number.isInteger(state.timeIndex) || state.timeIndex < 0 || state.timeIndex > 12) {
     showError("Chọn giờ sinh theo địa chi.");
     return;
   }
-  if (gender !== "Nam" && gender !== "Nữ") {
+  if (state.gender !== "Nam" && state.gender !== "Nữ") {
     showError("Chọn giới tính.");
     return;
   }
@@ -235,8 +238,27 @@ form.addEventListener("submit", async (event) => {
   submitBtn.textContent = "Đang lập…";
 
   try {
-    const chart = await buildChart(solarDate, timeIndex, gender);
-    renderChart(chart);
+    const astrolabe = await buildAstrolabe(
+      solarDate,
+      state.timeIndex,
+      state.gender,
+      state.fixLeap
+    );
+    writeUrlState({
+      date: toHtmlDate(state.date),
+      timeIndex: state.timeIndex,
+      gender: state.gender,
+      fixLeap: state.fixLeap,
+    });
+    renderChartSession(astrolabe, {
+      date: toHtmlDate(state.date),
+      timeIndex: state.timeIndex,
+      gender: state.gender,
+      fixLeap: state.fixLeap,
+    });
+    if (!scroll) {
+      // keep position when loaded from URL
+    }
   } catch (err) {
     console.error(err);
     showError(err?.message || "Không lập được lá số. Thử lại.");
@@ -244,6 +266,79 @@ form.addEventListener("submit", async (event) => {
     submitBtn.disabled = false;
     submitBtn.textContent = "Lập lá số";
   }
+}
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  await runChartFromForm();
 });
 
+palaceBoard.addEventListener("click", (event) => {
+  if (!session) return;
+  const target = event.target;
+  if (!(target instanceof Element)) return;
+
+  if (target.closest('[data-action="fly"]')) {
+    const btn = target.closest('[data-action="fly"]');
+    const index = Number(btn.dataset.palaceIndex);
+    session.flyIndex = index;
+    const flightInfo = getFlightsFromPalace(session.astrolabe, index);
+    applyFlyHighlights(palaceBoard, flightInfo);
+    renderFlightPanel(flightPanel, flightInfo);
+    openDrawerForPalace(index);
+    event.stopPropagation();
+    return;
+  }
+
+  const cell = target.closest(".palace");
+  if (!cell) return;
+  const index = Number(cell.dataset.palaceIndex);
+  if (Number.isInteger(index)) openDrawerForPalace(index);
+});
+
+palaceBoard.addEventListener("keydown", (event) => {
+  if (event.key !== "Enter" && event.key !== " ") return;
+  const cell = event.target.closest?.(".palace");
+  if (!cell || !session) return;
+  event.preventDefault();
+  const index = Number(cell.dataset.palaceIndex);
+  if (Number.isInteger(index)) openDrawerForPalace(index);
+});
+
+palaceDrawer.addEventListener("click", (event) => {
+  const target = event.target;
+  if (!(target instanceof Element)) return;
+  if (target.closest('[data-action="close-drawer"]')) {
+    hidePalaceDrawer(palaceDrawer);
+  }
+});
+
+document.getElementById("copy-share")?.addEventListener("click", async () => {
+  if (!shareUrlEl?.href) return;
+  try {
+    await navigator.clipboard.writeText(shareUrlEl.href);
+    const btn = document.getElementById("copy-share");
+    const prev = btn.textContent;
+    btn.textContent = "Đã chép";
+    setTimeout(() => {
+      btn.textContent = prev;
+    }, 1200);
+  } catch {
+    showError("Không chép được URL — hãy chọn và sao chép thủ công.");
+  }
+});
+
+// Boot: defaults + optional URL auto-generate
 setDefaultDate();
+const urlState = readUrlState();
+if (urlState.hasChartParams) {
+  applyFormState({
+    date: urlState.date,
+    timeIndex: urlState.timeIndex,
+    gender: urlState.gender,
+    fixLeap: urlState.fixLeap ?? true,
+  });
+  runChartFromForm({ scroll: false });
+} else if (urlState.fixLeap !== null && fixLeapInput) {
+  fixLeapInput.checked = urlState.fixLeap;
+}

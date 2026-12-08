@@ -21,7 +21,7 @@ function sameArray(a, b) {
 }
 
 assert(String(version) === PINNED, `iztro version mismatch: got ${version}, want ${PINNED}`);
-assert(Array.isArray(goldens) && goldens.length >= 10, "need ≥10 golden fixtures");
+assert(Array.isArray(goldens) && goldens.length >= 11, "need ≥11 golden fixtures");
 
 let passed = 0;
 
@@ -84,6 +84,20 @@ for (const fixture of goldens) {
         majors
       ),
       `${id}: majors in ${palaceName}`
+    );
+  }
+
+  if (expect.menhMutagens) {
+    const got = (menh?.majorStars || [])
+      .filter((s) => s.mutagen)
+      .map((s) => ({ name: s.name, mutagen: s.mutagen }));
+    assert(sameArray(got, expect.menhMutagens), `${id}: menh mutagens`);
+  }
+
+  if (expect.menhDecadalRange) {
+    assert(
+      sameArray(menh?.decadal?.range, expect.menhDecadalRange),
+      `${id}: menh decadal range`
     );
   }
 
