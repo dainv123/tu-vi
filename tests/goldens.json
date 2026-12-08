@@ -711,5 +711,85 @@
         ]
       }
     }
+  },
+  {
+    "id": "case-1997-nu-ty",
+    "note": "docs/la-so-1997.md — nữ giờ Tỵ: Mệnh Dần, Thân Tý, Kim Tứ Cục",
+    "input": {
+      "solar": "1997-7-20",
+      "lunar": null,
+      "isLeap": false,
+      "time": 5,
+      "gender": "Nữ",
+      "fixLeap": true,
+      "language": "vi-VN"
+    },
+    "expect": {
+      "gender": "Nữ",
+      "solarDate": "1997-7-20",
+      "lunarDate": "Âm lịch ngày 16 tháng 6 năm 1997",
+      "chineseDate": "Đinh Sửu - Đinh Mùi - Quý Hợi - Đinh Tỵ",
+      "time": "Giờ tỵ",
+      "soul": "Lộc Tồn",
+      "body": "Thiên Tướng",
+      "fiveElementsClass": "Kim Tứ Cục",
+      "earthlyBranchOfSoulPalace": "Dần",
+      "earthlyBranchOfBodyPalace": "Tý",
+      "menhName": "Mệnh",
+      "menhBranch": "Dần",
+      "menhMajorStars": [
+        "Thái Dương",
+        "Cự Môn"
+      ],
+      "thanName": "Phu Thê",
+      "thanBranch": "Tý",
+      "laiNhanName": "Nô Bộc",
+      "majorByPalace": {
+        "Mệnh": [
+          "Thái Dương",
+          "Cự Môn"
+        ],
+        "Phụ Mẫu": [
+          "Thiên Tướng"
+        ],
+        "Phúc Đức": [
+          "Thiên Cơ",
+          "Thiên Lương"
+        ],
+        "Điền Trạch": [
+          "Tử Vi",
+          "Thất Sát"
+        ],
+        "Quan Lộc": [],
+        "Nô Bộc": [],
+        "Thiên Di": [],
+        "Tật Ách": [
+          "Liêm Trinh",
+          "Phá Quân"
+        ],
+        "Tài Bạch": [],
+        "Tử Nữ": [
+          "Thiên Phủ"
+        ],
+        "Phu Thê": [
+          "Thiên Đồng",
+          "Thái Âm"
+        ],
+        "Huynh Đệ": [
+          "Vũ Khúc",
+          "Tham Lang"
+        ]
+      },
+      "menhMutagens": [
+        {
+          "name": "Cự Môn",
+          "mutagen": "Kỵ"
+        }
+      ],
+      "menhDecadalRange": [
+        4,
+        13
+      ]
+    }
   }
 ]

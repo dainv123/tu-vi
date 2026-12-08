@@ -30,9 +30,21 @@
   --color-danger-soft: #e07a6a;
   --color-surface-glass: rgba(12, 24, 41, 0.72);
   --color-surface-panel: rgba(19, 35, 56, 0.9);
+  --color-star-major: #f0d9a0;
+  --color-star-minor: #9ec0e0;
+  --color-star-adj: #9a9386;
+  --color-mutagen-loc: #6fbf9a;
+  --color-mutagen-quyen: #6ea0d8;
+  --color-mutagen-khoa: #c9a86a;
+  --color-mutagen-ky: #e07a6a;
+  --color-tp-focus: rgba(240, 217, 160, 0.2);
+  --color-tp-related: rgba(224, 122, 106, 0.14);
+  --color-fly-from: rgba(110, 160, 216, 0.22);
+  --color-fly-to: rgba(111, 191, 154, 0.18);
   --gradient-brand: linear-gradient(110deg, #f3eee3 8%, #f0d9a0 42%, #d6b56a 78%);
   --gradient-sky: radial-gradient(120% 80% at 50% -10%, #2a4566 0%, #0c1829 42%, #07101c 78%);
   --gradient-glow: radial-gradient(circle at 70% 20%, rgba(214, 181, 106, 0.18), transparent 42%);
+  --shell-board: 1180px;
 
   /* -------------------------------------------------------------------------
    * TYPOGRAPHY — Fraunces (brand) + Be Vietnam Pro (UI, VN glyphs)
@@ -107,7 +119,7 @@
   --z-sheet: 30;
   --z-overlay: 40;
 
-  --shell-max: 1080px;
+  --shell-max: 1180px;
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
